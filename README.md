@@ -1,5 +1,7 @@
 # memtester 多线程内存测试版
 
+当前版本：**4.6.0**
+
 本项目基于 [jnavila/memtester](https://github.com/jnavila/memtester)，在原有内存测试功能上增加了多线程执行能力，适用于 Linux 服务器内存压力与故障筛查。
 
 ## 功能
@@ -22,6 +24,10 @@ make
 ```
 
 在 openEuler 22.03 上可先确保已安装 GCC、Make 和 glibc 开发文件，再执行上述命令。编译完成后生成当前目录下的 `memtester`。
+
+## 发布包
+
+当前发布包面向 `aarch64`（ARM64）Linux，包含可执行文件、man 手册、README 和许可证文件。请确认服务器架构为 AArch64 后再使用。
 
 ## 用法
 

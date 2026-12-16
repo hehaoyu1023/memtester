@@ -18,6 +18,9 @@ OBJECTS		= $(SOURCES:.c=.o)
 HEADERS		= memtester.h
 TARGETS     = *.o compile load auto-ccld.sh find-systype make-compile make-load systype extra-libs
 INSTALLPATH	= /usr/local
+VERSION		= 4.6.0
+ARCH		?= $(shell uname -m)
+DISTDIR		= dist
 
 #
 # Targets
@@ -73,6 +76,12 @@ make-load warn-auto.sh systype
 
 clean:
 	rm -f memtester $(TARGETS) $(OBJECTS) core
+
+dist: all
+	mkdir -p $(DISTDIR)/memtester-$(VERSION)-$(ARCH)
+	install -m 755 memtester $(DISTDIR)/memtester-$(VERSION)-$(ARCH)/
+	install -m 644 memtester.8 README.md COPYING $(DISTDIR)/memtester-$(VERSION)-$(ARCH)/
+	tar -C $(DISTDIR) -czf $(DISTDIR)/memtester-$(VERSION)-$(ARCH).tar.gz memtester-$(VERSION)-$(ARCH)
 
 memtester: \
 $(OBJECTS) memtester.c tests.h tests.c tests.h conf-cc Makefile load extra-libs

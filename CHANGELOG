@@ -1,3 +1,8 @@
+Version 4.6.0
+16 December 2026
+  -add parallel memory testing with the -j option.
+  -add Chinese project README and Linux release packaging.
+
 Version 4.5.1
 30 May 2021
   -documentation-only update.
