@@ -81,6 +81,12 @@ particular tests may change from release to release; consult the list of tests
 in the source for the appropriate index values for the version of memtester you
 are running.  Note that skipping some tests will reduce the time it takes for 
 memtester to run, but also reduce memtester's effectiveness.
+.SH TEST DURATION
+.PP
+After all requested iterations finish, memtester prints the total elapsed test
+time in hours, minutes, seconds, and milliseconds.  Timing starts immediately
+before the first test iteration and does not include memory allocation or page
+locking setup.
 .SH NOTE
 .PP
 memtester must be run with root privileges to mlock(3) its pages.  Testing

@@ -18,7 +18,7 @@ OBJECTS		= $(SOURCES:.c=.o)
 HEADERS		= memtester.h
 TARGETS     = *.o compile load auto-ccld.sh find-systype make-compile make-load systype extra-libs
 INSTALLPATH	= /usr/local
-VERSION		= 4.6.0
+VERSION		= 4.6.1
 ARCH		?= $(shell uname -m)
 DISTDIR		= dist
 

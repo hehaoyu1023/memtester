@@ -12,7 +12,7 @@
  *
  */
 
-#define __version__ "4.6.0"
+#define __version__ "4.6.1"
 
 #include <stddef.h>
 #include <stdlib.h>
@@ -26,6 +26,7 @@
 #include <errno.h>
 #include <stdint.h>
 #include <pthread.h>
+#include <time.h>
 
 #include "types.h"
 #include "sizes.h"
@@ -232,6 +233,8 @@ int main(int argc, char **argv) {
     char *env_testmask = 0;
     ul testmask = 0;
     int o_flags = O_RDWR | O_SYNC;
+    struct timespec test_start_time, test_end_time;
+    int timing_available;
 
     out_initialize();
 
@@ -518,6 +521,11 @@ int main(int argc, char **argv) {
         out_disable_progress();
     }
 
+    timing_available = (clock_gettime(CLOCK_MONOTONIC, &test_start_time) == 0);
+    if (!timing_available) {
+        perror("clock_gettime(CLOCK_MONOTONIC)");
+    }
+
     for(loop=1; ((!loops) || loop <= loops); loop++) {
         printf("Loop %lu", loop);
         if (loops) {
@@ -553,6 +561,28 @@ int main(int argc, char **argv) {
         }
         printf("\n");
         fflush(stdout);
+    }
+    if (timing_available &&
+        clock_gettime(CLOCK_MONOTONIC, &test_end_time) == 0) {
+        long long elapsed_seconds =
+            (long long) (test_end_time.tv_sec - test_start_time.tv_sec);
+        long elapsed_nanoseconds =
+            test_end_time.tv_nsec - test_start_time.tv_nsec;
+        long long elapsed_hours, elapsed_minutes, elapsed_milliseconds;
+
+        if (elapsed_nanoseconds < 0) {
+            elapsed_seconds--;
+            elapsed_nanoseconds += 1000000000L;
+        }
+        elapsed_hours = elapsed_seconds / 3600;
+        elapsed_minutes = (elapsed_seconds % 3600) / 60;
+        elapsed_milliseconds = elapsed_seconds % 60;
+        printf("Total test time: %02lld:%02lld:%02lld.%03ld "
+               "(HH:MM:SS.mmm)\n",
+               elapsed_hours, elapsed_minutes, elapsed_milliseconds,
+               elapsed_nanoseconds / 1000000L);
+    } else if (timing_available) {
+        perror("clock_gettime(CLOCK_MONOTONIC)");
     }
     if (do_mlock) munlock((void *) aligned, bufsize);
     printf("Done.\n");
